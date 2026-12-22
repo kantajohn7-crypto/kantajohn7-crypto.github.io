@@ -2,5 +2,3 @@ User-agent: *
 Allow: /
 
 Sitemap: https://kantajohn7-crypto.github.io/sitemap.xml
-
-
