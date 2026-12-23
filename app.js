@@ -570,4 +570,37 @@ var hs=$("homeSearch");if(hs)hs.dispatchEvent(new Event("input"));
     });
     refreshJobButtons();
   });
+  (function(){
+    if(typeof CATEGORY_UPDATES!=="undefined"){document.querySelectorAll('a[href="admit-card.html"] small,a[href="result.html"] small').forEach(function(el){var cat=el.closest("a").getAttribute("href").replace(".html","");el.textContent=CATEGORY_UPDATES.filter(function(u){return u.cat===cat;}).length+" verified updates";});}
+    var panel=document.querySelector(".updatesPanel[data-category]");
+    if(!panel||typeof CATEGORY_UPDATES==="undefined")return;
+    var cat=panel.getAttribute("data-category");
+    var all=CATEGORY_UPDATES.filter(function(u){return u.cat===cat;});
+    var host=$("categoryUpdates"),search=$("categorySearch"),countEl=$("categoryCount");
+    var current="all";
+    function label(u){return u.gov==="central"?"Central Government":(u.gov==="jharkhand"?"Jharkhand":"State Government"+(u.stateName?" - "+u.stateName:""));}
+    function render(){
+      var q=search?search.value.trim().toLowerCase():"";
+      var hits=all.filter(function(u){
+        var govOk=current==="all"||u.gov===current||(current==="state"&&u.gov==="jharkhand");
+        var text=(u.title+" "+u.org+" "+u.date+" "+u.action+" "+(u.stateName||"")).toLowerCase();
+        return govOk&&(!q||text.indexOf(q)>-1);
+      });
+      panel.querySelectorAll("[data-update-filter]").forEach(function(b){
+        var f=b.getAttribute("data-update-filter");
+        var n=f==="all"?all.length:all.filter(function(u){return u.gov===f||(f==="state"&&u.gov==="jharkhand");}).length;
+        var span=b.querySelector("span");if(span)span.textContent=n;
+        b.classList.toggle("active",f===current);b.setAttribute("aria-pressed",f===current?"true":"false");
+      });
+      if(countEl)countEl.textContent="Showing "+hits.length+" of "+all.length+" verified updates";
+      if(!host)return;
+      host.innerHTML=hits.length?hits.map(function(u){
+        return '<article class="updateCard"><div class="updateTop"><span class="govBadge '+u.gov+'">'+escHtml(label(u))+'</span><span class="statusBadge">'+escHtml(u.status)+'</span></div><h3>'+escHtml(u.title)+'</h3><p class="updateMeta"><b>'+escHtml(u.org)+'</b><br>'+escHtml(u.date)+'</p><p>'+escHtml(u.action)+'</p><a class="updateLink" href="'+escHtml(u.link)+'" rel="noopener" target="_blank">Open Official Website</a></article>';
+      }).join(""):'<div class="noUpdates">No update found for this search/filter. Try SSC, UPSC, IBPS, Railway or JSSC, or use Official Sources below.</div>';
+    }
+    panel.querySelectorAll("[data-update-filter]").forEach(function(b){b.addEventListener("click",function(){current=b.getAttribute("data-update-filter");render();});});
+    if(search)search.addEventListener("input",render);
+    render();
+  })();
+
 }
