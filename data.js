@@ -15,7 +15,7 @@ function hasRealGap(reasons){
     return /\bgap\b|short|outside|below|enter your|not enough|less than|exceed|over the age|\babove\b|\bover\b|not eligible|does not fit/i.test(r);
   });
 }
-var STATE_NAMES={UP:"Uttar Pradesh",JH:"Jharkhand",BR:"Bihar",MP:"Madhya Pradesh",RJ:"Rajasthan",DL:"Delhi",UK:"Uttarakhand",WB:"West Bengal",TN:"Tamil Nadu",HP:"Himachal Pradesh",TG:"Telangana",LA:"Ladakh (UT)",AS:"Assam",GA:"Goa",OD:"Odisha",GJ:"Gujarat",DNH:"Dadra and Nagar Haveli and Daman and Diu (UT)",JK:"Jammu & Kashmir (UT)",KA:"Karnataka",AP:"Andhra Pradesh",KL:"Kerala",ML:"Meghalaya",MZ:"Mizoram",SK:"Sikkim",OTHER:"Other State"};
+var STATE_NAMES={UP:"Uttar Pradesh",JH:"Jharkhand",BR:"Bihar",MP:"Madhya Pradesh",MH:"Maharashtra",RJ:"Rajasthan",DL:"Delhi",UK:"Uttarakhand",WB:"West Bengal",TN:"Tamil Nadu",HP:"Himachal Pradesh",TG:"Telangana",LA:"Ladakh (UT)",AS:"Assam",GA:"Goa",OD:"Odisha",GJ:"Gujarat",DNH:"Dadra and Nagar Haveli and Daman and Diu (UT)",JK:"Jammu & Kashmir (UT)",KA:"Karnataka",AP:"Andhra Pradesh",KL:"Kerala",ML:"Meghalaya",MZ:"Mizoram",SK:"Sikkim",OTHER:"Other State"};
 function selectedStateName(p){return STATE_NAMES[p&&p.state]||"Selected State";}
 function inEligibilityScope(item,p,scope){
   scope=scope||"central-state";
@@ -1236,6 +1236,35 @@ var OPENINGS=[
     r.push("Check official notification: only retired or retiring (by 31 Dec 2026) Principal District Judges / District Judges with clean service record can apply; judicial service is not collected in this form.");
     return{status:hard?"no":"near",reasons:r};}}
 
+ ,{id:"ippbdeput",gov:"central",category:"Banking",name:"IPPB Assistant Manager and Junior Associate on Deputation 2026 (285 Posts)",vacancy:"285 posts on deputation/foreign service basis, Advertisement No. IPPB/CO/HR/RECT/2026-27/03 dated 15 Dec 2026: Assistant Manager (Scale-I) 109, Junior Associate (No Scale) 176, at IPPB banking outlets. Only regular employees of Central/State Government, PSUs, CPSEs and autonomous bodies can apply; this is not open recruitment for freshers",edu:15,eduText:"Graduation in any discipline, plus prescribed serving pay-level and service conditions: Junior Associate CDA Level-4/5/6 or IDA W-4/5/6; Assistant Manager CDA Level 7 with 5 years or Level 8 with 3 years, or IDA E-1/E-0 with 3 years, as per advertisement",ageText:"20-32 years for Junior Associate and 20-35 years for Assistant Manager as on 1 Oct 2026, as per advertisement",lastDate:"10 Jan 2027 (online applications open 21 Dec 2026; fee Rs 750 online)",expires:"2027-01-10T23:59:59+05:30",
+  link:"https://ippbonline.bank.in/web/ippb/current-openings",linkText:"Official IPPB current openings - Advertisement No. IPPB/CO/HR/RECT/2026-27/03",
+  physicalText:"Selection as per advertisement for deputation posts; no physical/typing test stated. Deputation tenure and return to parent organisation as per advertisement",
+  check:function(p,age){var r=[],hard=false;var a=ageYears(p.dob,new Date("2026-10-01T00:00:00"));
+    if(p.education<15){r.push("Education gap: graduation is required, and only serving government/PSU/autonomous-body employees can apply on deputation.");hard=true;}
+    if(a<20||a>35){r.push("Age is "+a.toFixed(1)+" years on 1 Oct 2026, outside the 20-35 year range stated for these posts.");hard=true;}
+    else r.push("Age is within the stated range on 1 Oct 2026 (20-32 Junior Associate, 20-35 Assistant Manager).");
+    r.push("Check official notification: only regular Central/State Government, PSU, CPSE or autonomous-body employees with the prescribed pay level and service can apply; serving status is not collected in this form.");
+    return{status:hard?"no":"near",reasons:r};}}
+ ,{id:"irconappr",gov:"central",category:"PSU",name:"IRCON Graduate and Diploma Apprentice 2026 (54 Seats, Hard-Copy Form)",vacancy:"54 one-year apprenticeship seats, Advertisement No. A01/2026 dated 16 Oct 2026: Graduate Apprentice 36, Technician (Diploma) Apprentice 18, at IRCON projects. Apprenticeship training only, no guarantee of permanent employment",edu:14,eduText:"Graduate degree for Graduate Apprentice or diploma in a listed discipline for Technician Apprentice; qualifying examination passed in 2024, 2025 or 2026, or on/after 1 July 2023, as per advertisement. NATS registration required",ageText:"18-30 years as on 1 Oct 2026, as per advertisement",lastDate:"26 Dec 2026 (hard-copy Annexure-A form must reach IRCON Corporate Office, Saket, New Delhi; online portal unavailable since 3 Nov 2026, Addendum-II dated 14 Dec 2026; no fee stated)",expires:"2026-12-26T23:59:59+05:30",
+  link:"https://ircon.org/sites/default/files/2026-12/Addendum-dated-14_12_2026.pdf",linkText:"Official IRCON Addendum-II dated 14 Dec 2026 - Advt. No. A01/2026",
+  physicalText:"Selection by merit list on qualification marks, document verification and medical fitness as per advertisement; no written test or interview stated",
+  check:function(p,age){var r=[],hard=false;var a=ageYears(p.dob,new Date("2026-10-01T00:00:00"));
+    if(p.education<14){r.push("Education gap: diploma or graduate degree in a listed discipline is required.");hard=true;}
+    if(a<18||a>30){r.push("Age is "+a.toFixed(1)+" years on 1 Oct 2026, outside the 18-30 year range stated in the advertisement.");hard=true;}
+    else r.push("Age is within 18-30 years on 1 Oct 2026.");
+    r.push("Check official notification: qualifying exam must be passed in 2024-2026 or on/after 1 July 2023, NATS registration is required, and the hard-copy form must reach Saket, New Delhi by 26 Dec 2026. Candidates who already applied online and sent the physical copy must not apply again.");
+    return{status:hard?"no":"near",reasons:r};}}
+
+
+ ,{id:"ratnagirikotwal",gov:"state",state:"MH",stateName:"Maharashtra",category:"Other",name:"Maharashtra Ratnagiri District Mehsul Sevak (Kotwal) 2026 (Taluka-wise Notices)",vacancy:"Separate taluka notices on the official Ratnagiri district website: Ratnagiri taluka 8 posts, Khed 5 posts, Mandangad 5 posts; Chiplun, Dapoli and Lanja taluka revised notices are also published there - check your own taluka notice for its posts. Temporary, non-cadre post",edu:9,eduText:"4th standard pass with knowledge of Marathi; candidate must be a resident of the same taluka as per the taluka notice",ageText:"18-41 years as on 16 Dec 2026 for all categories (revised supplementary advertisement dated 16 Dec 2026)",lastDate:"31 Dec 2026, office hours (revised; collect and submit the form at your Tahsildar office, excluding government holidays; confirm on the official district notice)",expires:"2026-12-31T18:15:00+05:30",
+  link:"https://ratnagiri.gov.in/en/notice/mehsul-sevak-kotwal-recruitment-2026-revised-supplementary-advertisement-tal-chiplun-dist-ratnagiri/",linkText:"Official Ratnagiri district notice - Mehsul Sevak (Kotwal) revised advertisement",
+  physicalText:"Written examination on 17 Jan 2027 as per revised schedule; character and medical certificates after selection as per taluka notice; no typing test stated",
+  check:function(p,age){var r=[],hard=false;var a=ageYears(p.dob,new Date("2026-12-16T00:00:00"));
+    if(a<18||a>41){r.push("Age is "+a.toFixed(1)+" years on 16 Dec 2026, outside the 18-41 year range stated in the revised notice.");hard=true;}
+    else r.push("Age is within 18-41 years on 16 Dec 2026. Education needed is only 4th standard pass with Marathi knowledge.");
+    r.push("Check official notification: you must be a resident of the same taluka (Ratnagiri, Khed, Mandangad, Chiplun, Dapoli or Lanja) and apply offline at that Tahsildar office by 31 Dec 2026; taluka residence and Marathi knowledge are not collected in this form.");
+    return{status:hard?"no":"near",reasons:r};}}
+
 ];
 OPENINGS.forEach(function(o){o.category=domainOfOpening(o);});
 
@@ -1247,6 +1276,9 @@ var APPLY_STAGES={
  belsae:"Pay the fee through SBI Collect where applicable, then apply online through the link on bel-india.in by 29 Dec 2026; written test, interview and document verification as per Advertisement No. 383/HR/MIL.COM.&NWCS. Fixed-tenure engagement.",
  halkoraput:"Register on the NAPS portal apprenticeshipindia.gov.in, complete your profile and apply to HAL Koraput Division establishment E05202100056 by 24 Dec 2026, 3:00 PM, or send the offline form to reach HAL Koraput by the same time. One-year apprenticeship training only.",
  jhalsa:"Send the prescribed-format application by Speed Post or Courier to the Member Secretary, JHALSA, Nyaya Sadan, Near AG Office, Doranda, Ranchi-834002, so it reaches by 4 Jan 2027, 5:00 PM; interview as fixed by JHALSA. Only retired or retiring district judges can apply.",
+ ippbdeput:"Apply online only through IPPB current openings between 21 Dec 2026 and 10 Jan 2027 and pay Rs 750 fee online; only regular government/PSU/autonomous-body employees can apply on deputation as per Advertisement No. IPPB/CO/HR/RECT/2026-27/03.",
+ ratnagirikotwal:"Collect the application form from your own Tahsildar office in Ratnagiri district (Ratnagiri, Khed, Mandangad, Chiplun, Dapoli or Lanja taluka) and submit it there in office hours by 31 Dec 2026 as per the revised supplementary advertisement dated 16 Dec 2026; written examination on 17 Jan 2027. Only residents of that taluka with 4th standard pass and Marathi knowledge can apply.",
+ irconappr:"Download Addendum-II Annexure-A from ircon.org, register on NATS, and send the signed hard-copy form with documents to Manager/HRM, IRCON International Limited, C-4, District Centre, Saket, New Delhi-110017 so it reaches by 26 Dec 2026; merit list on qualification marks. Do not reapply if you already applied online and sent the physical copy.",
  atmagiridih:"Offline application by registered/speed post to Project Director, ATMA Giridih by 12 Jan 2027, 5:00 PM, with Rs 500 Demand Draft per post; compiled list, objections, computer skill test and merit list as per notice. Contract posts, Jharkhand local residents only.",
  iiitranchi:"Fill the application form and email CV with self-attested documents as stated in the official advertisement by 28 Dec 2026; shortlisted candidates face online interview on 29 Dec 2026. Purely temporary project posts.",
  hprcafireman:"Complete HPRCA One Time Registration, then apply online for Fireman (26064) or Sub Fire Officer (26063) by 15 Jan 2027, 11:59 PM; CBT screening, physical standards/efficiency test and document verification as per Advertisement No. 17/2026.",
